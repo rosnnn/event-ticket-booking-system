@@ -130,12 +130,25 @@ See the full test execution summary and coverage breakdown in [docs/test-report.
 
 ---
 
-## Application UI Overview
+## Application UI & Screenshots
 
-- **Login & Registration (`/login`, `/register`)**: Clean authentication cards with inline error feedback and quick demo credentials.
-- **Upcoming Events Dashboard (`/`)**: Summary hero metrics, multi-criteria search & filter bar (`name`, `venue`, `category`, `startDate`, `endDate`, `minPrice`, `maxPrice`), responsive event cards, and an interactive Booking Modal with live total calculation. Events that are sold out or already started automatically disable the booking button.
-- **My Bookings (`/bookings`)**: Lists all confirmed and cancelled bookings with booking-time total price, event details, status badges, and a **Cancel Booking** button shown exclusively for confirmed upcoming bookings.
-- **Admin Console (`/admin`)**: Role-gated management console for creating events, editing event details, adding seats (`+ Add Seats`), and deleting events.
+### Login & Digital Pass Preview
+![StagePass Login Page](docs/screenshots/Login.png)
+
+### Upcoming Events Dashboard & Discovery
+![Upcoming Events Dashboard](docs/screenshots/Home.png)
+
+### Ticket-Stub Cards & Sold-Out States
+![Ticket Stub Cards and Sold-Out State](docs/screenshots/Home-1.png)
+
+### My Passes (Bookings & Cancellation)
+![My Bookings Page](docs/screenshots/Bookings.png)
+
+### Key Screens Implemented
+- **Login & Registration (`/login`, `/register`)**: Split showcase with a live glass ticket preview, inline error feedback, and one-click demo credentials.
+- **Upcoming Events Dashboard (`/`)**: Live box-office counters, one-click category pills, spotlight search (`name`, `venue`), collapsible date/price filters, ticket-stub event cards, and an interactive Booking Modal with live total calculation. Events that are sold out or already started automatically disable the booking button.
+- **My Bookings (`/bookings`)**: Horizontal digital pass cards showing booking-time total price, event details, status badges, and a **Cancel Booking** button shown exclusively for confirmed upcoming bookings.
+- **Admin Console (`/admin`)**: Role-gated management console with KPI summary strip for creating events, editing event details, adding seats (`+ Add Seats`), and deleting events.
 
 ---
 
