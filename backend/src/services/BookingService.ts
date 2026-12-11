@@ -25,7 +25,7 @@ export class BookingService {
         throw new NotFoundError(`Event with id ${eventId} was not found.`);
       }
 
-      if (Date.parse(event.dateTime) <= Date.now()) {
+      if (this.hasEventStarted(event.dateTime)) {
         throw new ValidationError('Cannot book tickets for an event that has already started or passed.');
       }
 
@@ -49,11 +49,6 @@ export class BookingService {
 
   addSeats(eventId: number, rawSeats: unknown): EventRecord {
     const seats = parseWholeNumber(rawSeats, 'seats', 1);
-
-    const existing = this.eventRepository.findById(eventId);
-    if (!existing) {
-      throw new NotFoundError(`Event with id ${eventId} was not found.`);
-    }
 
     const updated = this.eventRepository.adjustSeats(eventId, seats);
     if (!updated) {
@@ -86,7 +81,7 @@ export class BookingService {
         throw new NotFoundError(`Associated event with id ${booking.eventId} was not found.`);
       }
 
-      if (Date.parse(event.dateTime) <= Date.now()) {
+      if (this.hasEventStarted(event.dateTime)) {
         throw new ValidationError('Cannot cancel a booking after the event has already started.');
       }
 
@@ -98,5 +93,9 @@ export class BookingService {
       this.eventRepository.adjustSeats(booking.eventId, booking.tickets);
       return cancelled;
     });
+  }
+
+  private hasEventStarted(dateTimeIso: string): boolean {
+    return Date.parse(dateTimeIso) <= Date.now();
   }
 }
