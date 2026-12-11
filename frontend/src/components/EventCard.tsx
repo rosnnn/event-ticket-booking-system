@@ -1,6 +1,7 @@
-import { Clock, MapPin, Ticket, Users } from 'lucide-react';
+import { Clock, MapPin, Users } from 'lucide-react';
 import { EventItem } from '../types';
 import { formatCurrency, formatDateParts, getCategoryTheme } from '../utils/format';
+import { PassIcon } from './PassIcon';
 
 interface EventCardProps {
   event: EventItem;
@@ -112,7 +113,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
                 : 'liquid-btn-primary mt-4 w-full'
             }
           >
-            <Ticket className="h-4 w-4" />
+            <PassIcon className="h-5 w-5" />
             {buttonLabel}
           </button>
         </div>

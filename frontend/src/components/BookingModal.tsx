@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Calendar, MapPin, Minus, Plus, Ticket, X } from 'lucide-react';
+import { Calendar, MapPin, Minus, Plus, X } from 'lucide-react';
 import { EventItem } from '../types';
 import { formatCurrency, formatDateTime } from '../utils/format';
+import { PassIcon } from './PassIcon';
 
 interface BookingModalProps {
   event: EventItem;
@@ -126,7 +127,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
 
           <div className="flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5">
             <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Ticket className="h-4 w-4 text-slate-400" />
+              <PassIcon className="h-5 w-5" />
               <span>Total Amount</span>
             </div>
             <span className="font-display text-2xl font-extrabold text-white">

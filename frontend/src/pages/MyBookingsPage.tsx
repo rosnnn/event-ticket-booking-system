@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Clock, MapPin, Ticket, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, XCircle } from 'lucide-react';
 import { apiClient } from '../api/client';
+import { PassIcon } from '../components/PassIcon';
 import { useAuth } from '../context/AuthContext';
 import { BookingItem } from '../types';
 import {
@@ -95,7 +96,7 @@ export function MyBookingsPage() {
           </div>
         ) : bookings.length === 0 ? (
           <div className="liquid-glass flex flex-col items-center justify-center py-16 text-center">
-            <Ticket className="h-10 w-10 text-slate-400" />
+            <PassIcon className="h-16 w-16" />
             <h2 className="font-display mt-3 text-lg font-bold text-white">No passes yet</h2>
             <p className="mt-1 text-sm text-slate-300">
               Reserve tickets from the events dashboard to see your digital passes here.

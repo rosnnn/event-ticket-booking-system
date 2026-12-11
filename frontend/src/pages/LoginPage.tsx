@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Calendar, LogIn, MapPin, ShieldCheck, Sparkles, Ticket, User as UserIcon } from 'lucide-react';
+import { Calendar, LogIn, MapPin, ShieldCheck, Sparkles, User as UserIcon } from 'lucide-react';
+import { PassIcon } from '../components/PassIcon';
 import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
@@ -87,8 +88,8 @@ export function LoginPage() {
       {/* Right Glass Auth Card */}
       <div className="liquid-glass mx-auto w-full max-w-md p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-slate-950 shadow-md">
-            <Ticket className="h-5 w-5" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-1.5 shadow-md backdrop-blur-md">
+            <PassIcon className="h-9 w-9" />
           </div>
           <div>
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">

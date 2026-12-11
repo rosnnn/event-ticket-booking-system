@@ -1,6 +1,7 @@
-import { Calendar, LogOut, ShieldCheck, Ticket } from 'lucide-react';
+import { Calendar, LogOut, ShieldCheck } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { PassIcon } from './PassIcon';
 
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -22,8 +23,8 @@ export function Navbar() {
     <header className="sticky top-3 z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="liquid-glass flex flex-wrap items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-950 shadow-md">
-            <Ticket className="h-4 w-4" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-1 shadow-md backdrop-blur-md">
+            <PassIcon className="h-7 w-7" />
           </div>
           <span className="font-display text-lg font-extrabold tracking-tight text-white">
             StagePass
@@ -37,7 +38,7 @@ export function Navbar() {
               Events
             </NavLink>
             <NavLink to="/bookings" className={navLinkClass}>
-              <Ticket className="h-4 w-4" />
+              <PassIcon className="h-4 w-4" />
               My Bookings
             </NavLink>
             {user.role === 'admin' && (
