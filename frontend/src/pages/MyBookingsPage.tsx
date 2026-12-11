@@ -58,10 +58,10 @@ export function MyBookingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-3 pt-5 sm:px-6 sm:pt-8 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             My Passes
           </h1>
           <p className="mt-1 text-sm text-slate-300">
@@ -136,7 +136,7 @@ export function MyBookingsPage() {
                 </div>
 
                 {/* Middle Pass Info */}
-                <div className="flex flex-1 flex-col justify-center space-y-2 p-5">
+                <div className="flex min-w-0 flex-1 flex-col justify-center space-y-2 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono text-xs text-slate-300">
                       {booking.event.eventCode}

@@ -71,9 +71,9 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
         <div>
           <h3 className="font-display text-lg font-bold leading-snug text-white">{event.name}</h3>
           <div className="mt-3 space-y-1.5 text-sm text-slate-300">
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 items-center gap-2">
               <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
-              <span className="truncate">{event.venue}</span>
+              <span className="min-w-0 truncate">{event.venue}</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 shrink-0 text-slate-400" />

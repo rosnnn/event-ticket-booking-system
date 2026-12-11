@@ -87,7 +87,7 @@ export function EventsPage() {
   const hasActiveFilters = Object.values(filters).some((v) => v && v.trim() !== '');
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3 pt-5 sm:px-6 sm:pt-8 lg:px-8">
       {/* Compact Editorial Header */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -95,7 +95,7 @@ export function EventsPage() {
             <Sparkles className="h-3.5 w-3.5 text-sky-300" />
             Live Box Office
           </span>
-          <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-display mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
             Upcoming Events
           </h1>
           <p className="mt-1.5 text-sm text-slate-300 sm:text-base">
@@ -103,7 +103,7 @@ export function EventsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:flex">
           <div className="liquid-glass rounded-2xl px-4 py-2.5 text-center">
             <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
               Events

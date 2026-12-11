@@ -153,41 +153,41 @@ export function AdminPage() {
   const totalSeats = events.reduce((sum, e) => sum + e.seatsAvailable, 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3 pt-5 sm:px-6 sm:pt-8 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-200">
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin Studio
           </span>
-          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Events &amp; Seat Inventory
           </h1>
         </div>
 
-        <button type="button" onClick={openCreateModal} className="liquid-btn-primary">
+        <button type="button" onClick={openCreateModal} className="liquid-btn-primary w-full sm:w-auto">
           <PlusCircle className="h-4 w-4" />
           Add New Event
         </button>
       </div>
 
       {/* Compact KPI Strip */}
-      <div className="mt-6 grid grid-cols-3 gap-4">
-        <div className="liquid-glass p-4">
-          <div className="text-xs font-medium text-slate-400">Total Events</div>
-          <div className="font-display mt-1 text-2xl font-extrabold text-white">
+      <div className="mt-5 grid grid-cols-3 gap-2.5 sm:mt-6 sm:gap-4">
+        <div className="liquid-glass p-3 sm:p-4">
+          <div className="text-[11px] font-medium text-slate-400 sm:text-xs">Total Events</div>
+          <div className="font-display mt-1 text-xl font-extrabold text-white sm:text-2xl">
             {events.length}
           </div>
         </div>
-        <div className="liquid-glass p-4">
-          <div className="text-xs font-medium text-slate-400">Total Seats</div>
-          <div className="font-display mt-1 text-2xl font-extrabold text-emerald-300">
+        <div className="liquid-glass p-3 sm:p-4">
+          <div className="text-[11px] font-medium text-slate-400 sm:text-xs">Total Seats</div>
+          <div className="font-display mt-1 text-xl font-extrabold text-emerald-300 sm:text-2xl">
             {totalSeats}
           </div>
         </div>
-        <div className="liquid-glass p-4">
-          <div className="text-xs font-medium text-slate-400">Sold Out</div>
-          <div className="font-display mt-1 text-2xl font-extrabold text-rose-300">
+        <div className="liquid-glass p-3 sm:p-4">
+          <div className="text-[11px] font-medium text-slate-400 sm:text-xs">Sold Out</div>
+          <div className="font-display mt-1 text-xl font-extrabold text-rose-300 sm:text-2xl">
             {soldOutCount}
           </div>
         </div>
@@ -205,117 +205,102 @@ export function AdminPage() {
         </div>
       )}
 
-      <div className="liquid-glass mt-6 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-            <thead className="bg-white/[0.04] text-xs font-semibold uppercase tracking-wider text-slate-300">
-              <tr>
-                <th className="px-5 py-3.5">Code</th>
-                <th className="px-5 py-3.5">Event</th>
-                <th className="px-5 py-3.5">Category</th>
-                <th className="px-5 py-3.5">Date &amp; Time</th>
-                <th className="px-5 py-3.5">Price</th>
-                <th className="px-5 py-3.5">Seats</th>
-                <th className="px-5 py-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {loading ? (
-                <tr>
-                  <td colSpan={7} className="px-5 py-8 text-center text-slate-400">
-                    Loading events...
-                  </td>
-                </tr>
-              ) : events.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="px-5 py-8 text-center text-slate-300">
-                    No events created yet. Click &ldquo;Add New Event&rdquo; to create one.
-                  </td>
-                </tr>
-              ) : (
-                events.map((evt) => (
-                  <tr key={evt.id} className="transition hover:bg-white/[0.04]">
-                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-200">
-                      {evt.eventCode}
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="font-semibold text-white">{evt.name}</div>
-                      <div className="text-xs text-slate-400">{evt.venue}</div>
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-4">
-                      <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${getCategoryBadgeClass(
-                          evt.category
-                        )}`}
-                      >
-                        {evt.category}
-                      </span>
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-300">
-                      {formatDateTime(evt.dateTime)}
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-white">
-                      {formatCurrency(evt.ticketPrice)}
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-4">
-                      <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                          evt.seatsAvailable === 0
-                            ? 'border-rose-300/30 bg-rose-500/15 text-rose-200'
-                            : 'border-emerald-300/30 bg-emerald-500/15 text-emerald-200'
-                        }`}
-                      >
-                        {evt.seatsAvailable}
-                      </span>
-                    </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSeatTarget(evt);
-                            setSeatsToAdd(25);
-                            setError(null);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-xl border border-sky-300/30 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          Add Seats
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(evt)}
-                          className="liquid-btn-ghost rounded-xl px-3 py-1.5 text-xs"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteEvent(evt)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      {/* Responsive Event Inventory (Cards on Mobile, Horizontal Rows on Desktop) */}
+      <div className="mt-6 space-y-3">
+        {loading ? (
+          <div className="liquid-glass p-6 text-center text-sm text-slate-400">
+            Loading events...
+          </div>
+        ) : events.length === 0 ? (
+          <div className="liquid-glass p-6 text-center text-sm text-slate-300">
+            No events created yet. Click &ldquo;Add New Event&rdquo; to create one.
+          </div>
+        ) : (
+          events.map((evt) => (
+            <article
+              key={evt.id}
+              className="liquid-glass flex flex-col justify-between gap-4 p-4 sm:p-5 lg:flex-row lg:items-center"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-semibold text-slate-200">
+                    {evt.eventCode}
+                  </span>
+                  <span
+                    className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${getCategoryBadgeClass(
+                      evt.category
+                    )}`}
+                  >
+                    {evt.category}
+                  </span>
+                  <span
+                    className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                      evt.seatsAvailable === 0
+                        ? 'border-rose-300/30 bg-rose-500/15 text-rose-200'
+                        : 'border-emerald-300/30 bg-emerald-500/15 text-emerald-200'
+                    }`}
+                  >
+                    {evt.seatsAvailable} seats
+                  </span>
+                </div>
+
+                <h2 className="font-display mt-2 text-lg font-bold text-white">{evt.name}</h2>
+                <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 sm:text-sm">
+                  <span>{evt.venue}</span>
+                  <span className="text-slate-400">&middot;</span>
+                  <span>{formatDateTime(evt.dateTime)}</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-between lg:border-t-0 lg:pt-0">
+                <div className="font-display text-xl font-extrabold text-white lg:mr-4">
+                  {formatCurrency(evt.ticketPrice)}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSeatTarget(evt);
+                      setSeatsToAdd(25);
+                      setError(null);
+                    }}
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-sky-300/30 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Seats
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openEditModal(evt)}
+                    className="liquid-btn-ghost min-h-[38px] rounded-xl px-3 py-1.5 text-xs"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteEvent(evt)}
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        )}
       </div>
 
       {/* Add / Edit Event Modal */}
       {showEventModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-slate-950/75 p-0 backdrop-blur-md sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="liquid-modal w-full max-w-lg p-6">
+          <div className="liquid-modal w-full max-w-lg p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl font-bold text-white">
                 {editingEvent ? 'Update Event' : 'Create New Event'}
@@ -475,11 +460,11 @@ export function AdminPage() {
       {/* Add Seats Modal */}
       {seatTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-slate-950/75 p-0 backdrop-blur-md sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="liquid-modal w-full max-w-sm p-6">
+          <div className="liquid-modal w-full max-w-sm p-5 sm:p-6">
             <h2 className="font-display text-lg font-bold text-white">
               Add Seats to {seatTarget.name}
             </h2>
