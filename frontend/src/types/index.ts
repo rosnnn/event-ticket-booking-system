@@ -61,3 +61,4 @@ export interface EventSearchParams {
   minPrice?: string;
   maxPrice?: string;
 }
+
