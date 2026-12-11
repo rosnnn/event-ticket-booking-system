@@ -70,3 +70,4 @@ All backend tests run against real, file-backed SQLite databases (`node:sqlite` 
    - Displays "Cancel Booking" only on confirmed upcoming bookings (hiding it for cancelled or past events) and invokes cancellation.
 4. `src/tests/AdminPage.test.tsx` (**1 test passed**)
    - Renders event inventory and Add Seats modal submission for admin users.
+
