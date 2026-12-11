@@ -6,6 +6,12 @@ import {
   SearchEventsFilter,
   UpdateEventInput
 } from '../repositories/EventRepository';
+import {
+  parseIsoDateTime,
+  parseNonNegativeNumber,
+  parseWholeNumber,
+  requireNonEmptyString
+} from '../utils/validation';
 
 export interface SearchQueryInput {
   name?: string;
@@ -105,13 +111,13 @@ export class EventService {
   }
 
   private validateCreateInput(raw: Record<string, unknown>): CreateEventInput {
-    const eventCode = this.requireNonEmptyString(raw.eventCode, 'eventCode').toUpperCase();
-    const name = this.requireNonEmptyString(raw.name, 'name');
-    const venue = this.requireNonEmptyString(raw.venue, 'venue');
-    const category = this.requireNonEmptyString(raw.category, 'category').toLowerCase();
-    const dateTime = this.parseIsoDateTime(raw.dateTime, 'dateTime');
-    const ticketPrice = this.parseNonNegativeNumber(raw.ticketPrice, 'ticketPrice');
-    const seatsAvailable = this.parseNonNegativeInteger(raw.seatsAvailable, 'seatsAvailable');
+    const eventCode = requireNonEmptyString(raw.eventCode, 'eventCode').toUpperCase();
+    const name = requireNonEmptyString(raw.name, 'name');
+    const venue = requireNonEmptyString(raw.venue, 'venue');
+    const category = requireNonEmptyString(raw.category, 'category').toLowerCase();
+    const dateTime = parseIsoDateTime(raw.dateTime, 'dateTime');
+    const ticketPrice = parseNonNegativeNumber(raw.ticketPrice, 'ticketPrice');
+    const seatsAvailable = parseWholeNumber(raw.seatsAvailable, 'seatsAvailable', 0);
 
     return {
       eventCode,
@@ -128,25 +134,25 @@ export class EventService {
     const updates: UpdateEventInput = {};
 
     if (raw.eventCode !== undefined) {
-      updates.eventCode = this.requireNonEmptyString(raw.eventCode, 'eventCode').toUpperCase();
+      updates.eventCode = requireNonEmptyString(raw.eventCode, 'eventCode').toUpperCase();
     }
     if (raw.name !== undefined) {
-      updates.name = this.requireNonEmptyString(raw.name, 'name');
+      updates.name = requireNonEmptyString(raw.name, 'name');
     }
     if (raw.venue !== undefined) {
-      updates.venue = this.requireNonEmptyString(raw.venue, 'venue');
+      updates.venue = requireNonEmptyString(raw.venue, 'venue');
     }
     if (raw.category !== undefined) {
-      updates.category = this.requireNonEmptyString(raw.category, 'category').toLowerCase();
+      updates.category = requireNonEmptyString(raw.category, 'category').toLowerCase();
     }
     if (raw.dateTime !== undefined) {
-      updates.dateTime = this.parseIsoDateTime(raw.dateTime, 'dateTime');
+      updates.dateTime = parseIsoDateTime(raw.dateTime, 'dateTime');
     }
     if (raw.ticketPrice !== undefined) {
-      updates.ticketPrice = this.parseNonNegativeNumber(raw.ticketPrice, 'ticketPrice');
+      updates.ticketPrice = parseNonNegativeNumber(raw.ticketPrice, 'ticketPrice');
     }
     if (raw.seatsAvailable !== undefined) {
-      updates.seatsAvailable = this.parseNonNegativeInteger(raw.seatsAvailable, 'seatsAvailable');
+      updates.seatsAvailable = parseWholeNumber(raw.seatsAvailable, 'seatsAvailable', 0);
     }
 
     if (Object.keys(updates).length === 0) {
@@ -155,43 +161,11 @@ export class EventService {
     return updates;
   }
 
-  private requireNonEmptyString(value: unknown, field: string): string {
-    if (typeof value !== 'string' || !value.trim()) {
-      throw new ValidationError(`${field} is required and must be a non-empty string.`);
-    }
-    return value.trim();
-  }
-
-  private parseIsoDateTime(value: unknown, field: string): string {
-    if (typeof value !== 'string' || !value.trim()) {
-      throw new ValidationError(`${field} must be a valid ISO date-time string.`);
-    }
-    const timestamp = Date.parse(value);
-    if (Number.isNaN(timestamp)) {
-      throw new ValidationError(`${field} must be a valid date-time.`);
-    }
-    return new Date(timestamp).toISOString();
-  }
-
-  private parseNonNegativeNumber(value: unknown, field: string): number {
-    if (typeof value !== 'number' || Number.isNaN(value) || value < 0) {
-      throw new ValidationError(`${field} must be a non-negative number.`);
-    }
-    return value;
-  }
-
-  private parseNonNegativeInteger(value: unknown, field: string): number {
-    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
-      throw new ValidationError(`${field} must be a non-negative whole number.`);
-    }
-    return value;
-  }
-
   private normalizeBoundaryDate(value: string, boundary: 'start' | 'end'): string {
     // Support YYYY-MM-DD date picker inputs cleanly as start/end of UTC day
     if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
       return boundary === 'start' ? `${value}T00:00:00.000Z` : `${value}T23:59:59.999Z`;
     }
-    return this.parseIsoDateTime(value, boundary === 'start' ? 'startDate' : 'endDate');
+    return parseIsoDateTime(value, boundary === 'start' ? 'startDate' : 'endDate');
   }
 }
