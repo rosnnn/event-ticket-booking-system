@@ -9,58 +9,92 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #070b14;
+    background-color: #090d16;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 }
 
 @layer components {
-  /* Core liquid glass surface with specular top rim */
-  .glass-panel {
-    @apply rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-2xl;
+  /* Liquid glass surface with subtle refraction edge */
+  .liquid-glass {
+    @apply rounded-3xl border border-white/[0.16] bg-white/[0.07] backdrop-blur-2xl;
     box-shadow:
-      0 12px 40px -8px rgba(0, 0, 0, 0.55),
+      0 20px 50px -15px rgba(2, 6, 23, 0.75),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Interactive ticket card surface */
+  .ticket-glass {
+    @apply relative overflow-hidden rounded-3xl border border-white/[0.15] bg-white/[0.06] backdrop-blur-2xl transition-all duration-300;
+    box-shadow:
+      0 14px 36px -12px rgba(2, 6, 23, 0.7),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
   }
 
-  /* Interactive liquid glass card for events & bookings */
-  .glass-card {
-    @apply rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-2xl transition duration-300;
+  .ticket-glass:hover {
+    @apply -translate-y-1 border-white/30 bg-white/[0.095];
     box-shadow:
-      0 12px 32px -8px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+      0 24px 48px -12px rgba(2, 6, 23, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
   }
 
-  .glass-card:hover {
-    @apply border-white/25 bg-white/[0.1];
-    box-shadow:
-      0 20px 44px -10px rgba(0, 0, 0, 0.65),
-      0 0 28px -8px rgba(56, 189, 248, 0.22),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+  /* Perforated ticket stub seam with side notches */
+  .ticket-seam {
+    @apply relative my-4 border-t border-dashed border-white/20;
   }
 
-  /* Elevated modal glass surface */
-  .glass-modal {
-    @apply rounded-3xl border border-white/20 bg-slate-900/80 backdrop-blur-3xl;
+  .ticket-seam::before,
+  .ticket-seam::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background-color: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ticket-seam::before {
+    left: -29px;
+  }
+
+  .ticket-seam::after {
+    right: -29px;
+  }
+
+  /* Elevated modal glass */
+  .liquid-modal {
+    @apply rounded-3xl border border-white/20 bg-slate-950/80 backdrop-blur-3xl;
     box-shadow:
-      0 28px 70px -12px rgba(0, 0, 0, 0.8),
+      0 32px 80px -12px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
   }
 
-  /* Translucent input & select control */
-  .glass-input {
-    @apply w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 transition focus:border-cyan-400/60 focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-cyan-400/20;
+  /* Frosted inputs */
+  .liquid-input {
+    @apply w-full rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 transition focus:border-sky-300/60 focus:bg-white/[0.11] focus:outline-none focus:ring-2 focus:ring-sky-300/20;
   }
 
-  /* Glossy liquid primary action button */
-  .glass-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  /* Primary glossy liquid button */
+  .liquid-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-white/95 to-slate-200 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:from-white hover:to-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45;
     box-shadow:
-      0 10px 26px -6px rgba(99, 102, 241, 0.55),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+      0 10px 25px -8px rgba(255, 255, 255, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
   }
 
-  /* Subtle frosted secondary button */
-  .glass-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-white/25 hover:bg-white/[0.13];
+  /* Secondary frosted pill button */
+  .liquid-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.14];
   }
 }

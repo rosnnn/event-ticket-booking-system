@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, MapPin, Minus, Plus, X } from 'lucide-react';
+import { Calendar, MapPin, Minus, Plus, Ticket, X } from 'lucide-react';
 import { EventItem } from '../types';
 import { formatCurrency, formatDateTime } from '../utils/format';
 
@@ -54,13 +54,13 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="glass-modal w-full max-w-md p-6">
+      <div className="liquid-modal w-full max-w-md p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="inline-block rounded-lg border border-cyan-400/30 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-200">
+            <span className="inline-block rounded-lg border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-200">
               {event.eventCode}
             </span>
-            <h2 id="booking-modal-title" className="mt-2 text-xl font-bold text-white">
+            <h2 id="booking-modal-title" className="font-display mt-2 text-xl font-bold text-white">
               {event.name}
             </h2>
           </div>
@@ -68,7 +68,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="rounded-xl p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -76,16 +76,16 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
 
         <div className="mt-4 space-y-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-300">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-cyan-300" />
+            <MapPin className="h-4 w-4 text-slate-400" />
             <span>{event.venue}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-violet-300" />
+            <Calendar className="h-4 w-4 text-slate-400" />
             <span>{formatDateTime(event.dateTime)}</span>
           </div>
           <div className="flex items-center justify-between border-t border-white/10 pt-2 text-xs font-medium text-slate-400">
-            <span>Price per ticket: {formatCurrency(event.ticketPrice)}</span>
-            <span className="text-emerald-300">{event.seatsAvailable} seats left</span>
+            <span>Unit Price: {formatCurrency(event.ticketPrice)}</span>
+            <span className="text-emerald-300">{event.seatsAvailable} seats available</span>
           </div>
         </div>
 
@@ -99,7 +99,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
                 type="button"
                 aria-label="Decrease tickets"
                 onClick={() => handleStep(-1)}
-                className="glass-btn-secondary h-10 w-10 p-0"
+                className="liquid-btn-ghost h-11 w-11 p-0"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -111,35 +111,40 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
                 step={1}
                 value={ticketsInput}
                 onChange={(e) => setTicketsInput(e.target.value)}
-                className="glass-input h-10 w-24 text-center text-base font-semibold"
+                className="liquid-input h-11 w-24 text-center font-mono text-base font-bold"
               />
               <button
                 type="button"
                 aria-label="Increase tickets"
                 onClick={() => handleStep(1)}
-                className="glass-btn-secondary h-10 w-10 p-0"
+                className="liquid-btn-ghost h-11 w-11 p-0"
               >
                 <Plus className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-indigo-400/30 bg-indigo-500/15 px-4 py-3.5">
-            <span className="text-sm font-medium text-indigo-100">Total Amount</span>
-            <span className="text-xl font-extrabold text-white">{formatCurrency(total)}</span>
+          <div className="flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5">
+            <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
+              <Ticket className="h-4 w-4 text-slate-400" />
+              <span>Total Amount</span>
+            </div>
+            <span className="font-display text-2xl font-extrabold text-white">
+              {formatCurrency(total)}
+            </span>
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2.5 text-sm text-rose-200">
+            <div className="rounded-2xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2.5 text-sm text-rose-200">
               {error}
             </div>
           )}
 
           <div className="flex items-center justify-end gap-3 pt-1">
-            <button type="button" onClick={onClose} className="glass-btn-secondary">
+            <button type="button" onClick={onClose} className="liquid-btn-ghost">
               Cancel
             </button>
-            <button type="submit" disabled={submitting} className="glass-btn-primary px-5">
+            <button type="submit" disabled={submitting} className="liquid-btn-primary">
               {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>
           </div>

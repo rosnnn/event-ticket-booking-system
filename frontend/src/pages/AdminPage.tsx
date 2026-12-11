@@ -3,7 +3,12 @@ import { Pencil, Plus, PlusCircle, ShieldCheck, Trash2, X } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { EventFormPayload, EventItem } from '../types';
-import { formatCurrency, formatDateTime, toDateTimeLocalValue } from '../utils/format';
+import {
+  formatCurrency,
+  formatDateTime,
+  getCategoryBadgeClass,
+  toDateTimeLocalValue
+} from '../utils/format';
 
 const EMPTY_FORM: EventFormPayload = {
   eventCode: '',
@@ -52,8 +57,8 @@ export function AdminPage() {
   if (user?.role !== 'admin') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="glass-panel p-8">
-          <h1 className="text-2xl font-bold text-white">Admin Access Required</h1>
+        <div className="liquid-glass p-8">
+          <h1 className="font-display text-2xl font-bold text-white">Admin Access Required</h1>
           <p className="mt-2 text-sm text-slate-300">
             You need administrator permissions to manage events and seat allocations.
           </p>
@@ -144,27 +149,52 @@ export function AdminPage() {
     }
   };
 
+  const soldOutCount = events.filter((e) => e.seatsAvailable === 0).length;
+  const totalSeats = events.reduce((sum, e) => sum + e.seatsAvailable, 0);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-200">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Admin Console
+            Admin Studio
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            Manage Events &amp; Seat Inventory
+          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-white">
+            Events &amp; Seat Inventory
           </h1>
         </div>
 
-        <button type="button" onClick={openCreateModal} className="glass-btn-primary">
+        <button type="button" onClick={openCreateModal} className="liquid-btn-primary">
           <PlusCircle className="h-4 w-4" />
           Add New Event
         </button>
       </div>
 
+      {/* Compact KPI Strip */}
+      <div className="mt-6 grid grid-cols-3 gap-4">
+        <div className="liquid-glass p-4">
+          <div className="text-xs font-medium text-slate-400">Total Events</div>
+          <div className="font-display mt-1 text-2xl font-extrabold text-white">
+            {events.length}
+          </div>
+        </div>
+        <div className="liquid-glass p-4">
+          <div className="text-xs font-medium text-slate-400">Total Seats</div>
+          <div className="font-display mt-1 text-2xl font-extrabold text-emerald-300">
+            {totalSeats}
+          </div>
+        </div>
+        <div className="liquid-glass p-4">
+          <div className="text-xs font-medium text-slate-400">Sold Out</div>
+          <div className="font-display mt-1 text-2xl font-extrabold text-rose-300">
+            {soldOutCount}
+          </div>
+        </div>
+      </div>
+
       {toast && (
-        <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200 backdrop-blur-xl">
+        <div className="mt-5 rounded-2xl border border-emerald-300/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200 backdrop-blur-xl">
           {toast}
         </div>
       )}
@@ -175,7 +205,7 @@ export function AdminPage() {
         </div>
       )}
 
-      <div className="glass-panel mt-6 overflow-hidden">
+      <div className="liquid-glass mt-6 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-white/10 text-left text-sm">
             <thead className="bg-white/[0.04] text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -205,15 +235,21 @@ export function AdminPage() {
               ) : (
                 events.map((evt) => (
                   <tr key={evt.id} className="transition hover:bg-white/[0.04]">
-                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-cyan-200">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-200">
                       {evt.eventCode}
                     </td>
                     <td className="px-5 py-4">
                       <div className="font-semibold text-white">{evt.name}</div>
                       <div className="text-xs text-slate-400">{evt.venue}</div>
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 capitalize text-slate-300">
-                      {evt.category}
+                    <td className="whitespace-nowrap px-5 py-4">
+                      <span
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${getCategoryBadgeClass(
+                          evt.category
+                        )}`}
+                      >
+                        {evt.category}
+                      </span>
                     </td>
                     <td className="whitespace-nowrap px-5 py-4 text-slate-300">
                       {formatDateTime(evt.dateTime)}
@@ -225,8 +261,8 @@ export function AdminPage() {
                       <span
                         className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           evt.seatsAvailable === 0
-                            ? 'border-rose-400/30 bg-rose-500/15 text-rose-200'
-                            : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200'
+                            ? 'border-rose-300/30 bg-rose-500/15 text-rose-200'
+                            : 'border-emerald-300/30 bg-emerald-500/15 text-emerald-200'
                         }`}
                       >
                         {evt.seatsAvailable}
@@ -241,7 +277,7 @@ export function AdminPage() {
                             setSeatsToAdd(25);
                             setError(null);
                           }}
-                          className="inline-flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-cyan-500/15 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                          className="inline-flex items-center gap-1 rounded-xl border border-sky-300/30 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Add Seats
@@ -249,7 +285,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => openEditModal(evt)}
-                          className="glass-btn-secondary px-2.5 py-1.5 text-xs"
+                          className="liquid-btn-ghost rounded-xl px-3 py-1.5 text-xs"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
@@ -257,7 +293,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteEvent(evt)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-rose-400/30 bg-rose-500/15 px-2.5 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
+                          className="inline-flex items-center gap-1 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete
@@ -279,15 +315,15 @@ export function AdminPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="glass-modal w-full max-w-lg p-6">
+          <div className="liquid-modal w-full max-w-lg p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="font-display text-xl font-bold text-white">
                 {editingEvent ? 'Update Event' : 'Create New Event'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowEventModal(false)}
-                className="rounded-xl p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -306,7 +342,7 @@ export function AdminPage() {
                     value={formState.eventCode}
                     onChange={(e) => setFormState({ ...formState, eventCode: e.target.value })}
                     placeholder="CON-2026-10"
-                    className="glass-input mt-1 py-2 uppercase"
+                    className="liquid-input mt-1 py-2 uppercase"
                   />
                 </div>
                 <div>
@@ -317,7 +353,7 @@ export function AdminPage() {
                     id="evt-cat"
                     value={formState.category}
                     onChange={(e) => setFormState({ ...formState, category: e.target.value })}
-                    className="glass-input mt-1 py-2"
+                    className="liquid-input mt-1 py-2"
                   >
                     <option value="concert" className="bg-slate-900 text-white">
                       Concert
@@ -345,7 +381,7 @@ export function AdminPage() {
                   required
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="glass-input mt-1 py-2"
+                  className="liquid-input mt-1 py-2"
                 />
               </div>
 
@@ -359,7 +395,7 @@ export function AdminPage() {
                   required
                   value={formState.venue}
                   onChange={(e) => setFormState({ ...formState, venue: e.target.value })}
-                  className="glass-input mt-1 py-2"
+                  className="liquid-input mt-1 py-2"
                 />
               </div>
 
@@ -378,7 +414,7 @@ export function AdminPage() {
                     onChange={(e) =>
                       setFormState({ ...formState, ticketPrice: Number(e.target.value) })
                     }
-                    className="glass-input mt-1 py-2"
+                    className="liquid-input mt-1 py-2"
                   />
                 </div>
                 <div>
@@ -395,7 +431,7 @@ export function AdminPage() {
                     onChange={(e) =>
                       setFormState({ ...formState, seatsAvailable: Number(e.target.value) })
                     }
-                    className="glass-input mt-1 py-2"
+                    className="liquid-input mt-1 py-2"
                   />
                 </div>
                 <div>
@@ -408,13 +444,13 @@ export function AdminPage() {
                     required
                     value={formState.dateTime}
                     onChange={(e) => setFormState({ ...formState, dateTime: e.target.value })}
-                    className="glass-input mt-1 py-2"
+                    className="liquid-input mt-1 py-2"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
+                <div className="rounded-2xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
                   {error}
                 </div>
               )}
@@ -423,11 +459,11 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setShowEventModal(false)}
-                  className="glass-btn-secondary"
+                  className="liquid-btn-ghost"
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={savingEvent} className="glass-btn-primary px-5">
+                <button type="submit" disabled={savingEvent} className="liquid-btn-primary">
                   {savingEvent ? 'Saving...' : editingEvent ? 'Save Changes' : 'Create Event'}
                 </button>
               </div>
@@ -443,8 +479,10 @@ export function AdminPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="glass-modal w-full max-w-sm p-6">
-            <h2 className="text-lg font-bold text-white">Add Seats to {seatTarget.name}</h2>
+          <div className="liquid-modal w-full max-w-sm p-6">
+            <h2 className="font-display text-lg font-bold text-white">
+              Add Seats to {seatTarget.name}
+            </h2>
             <p className="mt-1 text-xs text-slate-400">
               Current availability: {seatTarget.seatsAvailable} seats
             </p>
@@ -462,12 +500,12 @@ export function AdminPage() {
                   required
                   value={seatsToAdd}
                   onChange={(e) => setSeatsToAdd(Number(e.target.value))}
-                  className="glass-input mt-1.5 py-2"
+                  className="liquid-input mt-1.5 py-2"
                 />
               </div>
 
               {error && (
-                <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
+                <div className="rounded-2xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
                   {error}
                 </div>
               )}
@@ -476,11 +514,11 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setSeatTarget(null)}
-                  className="glass-btn-secondary"
+                  className="liquid-btn-ghost"
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={addingSeats} className="glass-btn-primary">
+                <button type="submit" disabled={addingSeats} className="liquid-btn-primary">
                   {addingSeats ? 'Adding...' : 'Confirm Seats'}
                 </button>
               </div>
