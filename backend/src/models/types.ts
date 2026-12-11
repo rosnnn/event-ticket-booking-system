@@ -41,3 +41,4 @@ export interface BookingRecord {
   bookedAt: string;
   status: BookingStatus;
 }
+

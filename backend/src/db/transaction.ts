@@ -19,3 +19,4 @@ export function runInTransaction<T>(db: DatabaseSync, work: () => T): T {
     throw error;
   }
 }
+

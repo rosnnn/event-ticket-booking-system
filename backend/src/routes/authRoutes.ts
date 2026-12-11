@@ -7,3 +7,4 @@ export function createAuthRouter(authController: AuthController): Router {
   router.post('/login', authController.login);
   return router;
 }
+

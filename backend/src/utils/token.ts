@@ -21,3 +21,4 @@ export function verifyAccessToken(token: string): AuthPayload {
     throw new UnauthorizedError('Invalid or expired authentication token.');
   }
 }
+

@@ -10,3 +10,4 @@ export const env = {
   dbPath: process.env.DB_PATH || path.resolve(process.cwd(), 'data', 'events.db'),
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'
 };
+

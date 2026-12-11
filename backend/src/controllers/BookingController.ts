@@ -59,3 +59,4 @@ export class BookingController {
     return req.user.userId;
   }
 }
+

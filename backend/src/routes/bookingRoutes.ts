@@ -12,3 +12,4 @@ export function createBookingRouter(bookingController: BookingController): Route
 
   return router;
 }
+

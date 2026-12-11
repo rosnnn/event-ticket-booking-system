@@ -180,3 +180,4 @@ describe('Auth API (POST /api/auth/register, POST /api/auth/login)', () => {
     });
   });
 });
+
