@@ -55,30 +55,27 @@ export function MyBookingsPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-300">
             View your ticket reservations and cancel upcoming bookings before event start time.
           </p>
         </div>
-        <Link
-          to="/"
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-        >
+        <Link to="/" className="glass-btn-secondary">
           Browse Events
         </Link>
       </div>
 
       {toast && (
-        <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+        <div className="mt-5 flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200 backdrop-blur-xl">
+          <CheckCircle2 className="h-5 w-5 text-emerald-300" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="mt-5 rounded-2xl border border-rose-400/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
           {error}
         </div>
       )}
@@ -87,23 +84,17 @@ export function MyBookingsPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((n) => (
-              <div
-                key={n}
-                className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-white"
-              />
+              <div key={n} className="glass-panel h-32 animate-pulse" />
             ))}
           </div>
         ) : bookings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-            <Ticket className="h-10 w-10 text-slate-300" />
-            <h2 className="mt-3 text-lg font-bold text-slate-800">No bookings yet</h2>
-            <p className="mt-1 text-sm text-slate-500">
+          <div className="glass-panel flex flex-col items-center justify-center py-16 text-center">
+            <Ticket className="h-10 w-10 text-slate-400" />
+            <h2 className="mt-3 text-lg font-bold text-white">No bookings yet</h2>
+            <p className="mt-1 text-sm text-slate-300">
               Reserve tickets from the events dashboard to see them here.
             </p>
-            <Link
-              to="/"
-              className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
+            <Link to="/" className="glass-btn-primary mt-5">
               Explore Events
             </Link>
           </div>
@@ -113,7 +104,7 @@ export function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+                className="glass-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -124,14 +115,14 @@ export function MyBookingsPage() {
                     >
                       {booking.event.category}
                     </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+                    <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-medium text-slate-300">
                       {booking.event.eventCode}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${
                         booking.status === 'confirmed'
-                          ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
-                          : 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
+                          ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200'
+                          : 'border-white/15 bg-white/10 text-slate-300'
                       }`}
                     >
                       {booking.status === 'confirmed' ? (
@@ -143,15 +134,15 @@ export function MyBookingsPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900">{booking.event.name}</h2>
+                  <h2 className="text-lg font-bold text-white">{booking.event.name}</h2>
 
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-600">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-slate-400" />
+                      <MapPin className="h-4 w-4 text-cyan-300/75" />
                       {booking.event.venue}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-slate-400" />
+                      <Calendar className="h-4 w-4 text-violet-300/75" />
                       {formatDateTime(booking.event.dateTime)}
                     </span>
                   </div>
@@ -161,12 +152,12 @@ export function MyBookingsPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-5 border-t border-slate-100 pt-4 sm:border-t-0 sm:pt-0">
+                <div className="flex items-center justify-between gap-5 border-t border-white/10 pt-4 sm:border-t-0 sm:pt-0">
                   <div className="text-left sm:text-right">
-                    <div className="text-xs font-medium text-slate-500">
+                    <div className="text-xs font-medium text-slate-400">
                       {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
                     </div>
-                    <div className="text-xl font-extrabold text-slate-900">
+                    <div className="text-xl font-extrabold text-white">
                       {formatCurrency(booking.totalPrice)}
                     </div>
                   </div>
@@ -176,7 +167,7 @@ export function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === booking.id}
                       onClick={() => handleCancel(booking.id)}
-                      className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+                      className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-60"
                     >
                       {cancellingId === booking.id ? 'Cancelling...' : 'Cancel Booking'}
                     </button>
@@ -190,4 +181,3 @@ export function MyBookingsPage() {
     </div>
   );
 }
-

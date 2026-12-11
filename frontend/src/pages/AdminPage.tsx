@@ -52,10 +52,12 @@ export function AdminPage() {
   if (user?.role !== 'admin') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Admin Access Required</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          You need administrator permissions to manage events and seat allocations.
-        </p>
+        <div className="glass-panel p-8">
+          <h1 className="text-2xl font-bold text-white">Admin Access Required</h1>
+          <p className="mt-2 text-sm text-slate-300">
+            You need administrator permissions to manage events and seat allocations.
+          </p>
+        </div>
       </div>
     );
   }
@@ -146,41 +148,37 @@ export function AdminPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-200">
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin Console
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Manage Events &amp; Seat Inventory
           </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
-        >
+        <button type="button" onClick={openCreateModal} className="glass-btn-primary">
           <PlusCircle className="h-4 w-4" />
           Add New Event
         </button>
       </div>
 
       {toast && (
-        <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+        <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200 backdrop-blur-xl">
           {toast}
         </div>
       )}
 
       {error && !showEventModal && !seatTarget && (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="mt-5 rounded-2xl border border-rose-400/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
           {error}
         </div>
       )}
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="glass-panel mt-6 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <table className="min-w-full divide-y divide-white/10 text-left text-sm">
+            <thead className="bg-white/[0.04] text-xs font-semibold uppercase tracking-wider text-slate-300">
               <tr>
                 <th className="px-5 py-3.5">Code</th>
                 <th className="px-5 py-3.5">Event</th>
@@ -191,7 +189,7 @@ export function AdminPage() {
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/10">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-8 text-center text-slate-400">
@@ -200,35 +198,35 @@ export function AdminPage() {
                 </tr>
               ) : events.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
+                  <td colSpan={7} className="px-5 py-8 text-center text-slate-300">
                     No events created yet. Click &ldquo;Add New Event&rdquo; to create one.
                   </td>
                 </tr>
               ) : (
                 events.map((evt) => (
-                  <tr key={evt.id} className="hover:bg-slate-50/70">
-                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-700">
+                  <tr key={evt.id} className="transition hover:bg-white/[0.04]">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-cyan-200">
                       {evt.eventCode}
                     </td>
                     <td className="px-5 py-4">
-                      <div className="font-semibold text-slate-900">{evt.name}</div>
-                      <div className="text-xs text-slate-500">{evt.venue}</div>
+                      <div className="font-semibold text-white">{evt.name}</div>
+                      <div className="text-xs text-slate-400">{evt.venue}</div>
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 capitalize text-slate-600">
+                    <td className="whitespace-nowrap px-5 py-4 capitalize text-slate-300">
                       {evt.category}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-300">
                       {formatDateTime(evt.dateTime)}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-900">
+                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-white">
                       {formatCurrency(evt.ticketPrice)}
                     </td>
                     <td className="whitespace-nowrap px-5 py-4">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           evt.seatsAvailable === 0
-                            ? 'bg-rose-50 text-rose-700'
-                            : 'bg-emerald-50 text-emerald-700'
+                            ? 'border-rose-400/30 bg-rose-500/15 text-rose-200'
+                            : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200'
                         }`}
                       >
                         {evt.seatsAvailable}
@@ -243,7 +241,7 @@ export function AdminPage() {
                             setSeatsToAdd(25);
                             setError(null);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-cyan-500/15 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Add Seats
@@ -251,7 +249,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => openEditModal(evt)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                          className="glass-btn-secondary px-2.5 py-1.5 text-xs"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
@@ -259,7 +257,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteEvent(evt)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                          className="inline-flex items-center gap-1 rounded-xl border border-rose-400/30 bg-rose-500/15 px-2.5 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete
@@ -277,19 +275,19 @@ export function AdminPage() {
       {/* Add / Edit Event Modal */}
       {showEventModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="glass-modal w-full max-w-lg p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-white">
                 {editingEvent ? 'Update Event' : 'Create New Event'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowEventModal(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+                className="rounded-xl p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -298,7 +296,7 @@ export function AdminPage() {
             <form onSubmit={handleSaveEvent} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="evt-code" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="evt-code" className="block text-xs font-semibold text-slate-300">
                     Event Code
                   </label>
                   <input
@@ -308,29 +306,37 @@ export function AdminPage() {
                     value={formState.eventCode}
                     onChange={(e) => setFormState({ ...formState, eventCode: e.target.value })}
                     placeholder="CON-2026-10"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase"
+                    className="glass-input mt-1 py-2 uppercase"
                   />
                 </div>
                 <div>
-                  <label htmlFor="evt-cat" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="evt-cat" className="block text-xs font-semibold text-slate-300">
                     Category
                   </label>
                   <select
                     id="evt-cat"
                     value={formState.category}
                     onChange={(e) => setFormState({ ...formState, category: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="glass-input mt-1 py-2"
                   >
-                    <option value="concert">Concert</option>
-                    <option value="conference">Conference</option>
-                    <option value="sports">Sports</option>
-                    <option value="theatre">Theatre</option>
+                    <option value="concert" className="bg-slate-900 text-white">
+                      Concert
+                    </option>
+                    <option value="conference" className="bg-slate-900 text-white">
+                      Conference
+                    </option>
+                    <option value="sports" className="bg-slate-900 text-white">
+                      Sports
+                    </option>
+                    <option value="theatre" className="bg-slate-900 text-white">
+                      Theatre
+                    </option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="evt-name" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="evt-name" className="block text-xs font-semibold text-slate-300">
                   Event Name
                 </label>
                 <input
@@ -339,12 +345,12 @@ export function AdminPage() {
                   required
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="glass-input mt-1 py-2"
                 />
               </div>
 
               <div>
-                <label htmlFor="evt-venue" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="evt-venue" className="block text-xs font-semibold text-slate-300">
                   Venue
                 </label>
                 <input
@@ -353,13 +359,13 @@ export function AdminPage() {
                   required
                   value={formState.venue}
                   onChange={(e) => setFormState({ ...formState, venue: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="glass-input mt-1 py-2"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="sm:col-span-1">
-                  <label htmlFor="evt-price" className="block text-xs font-semibold text-slate-700">
+                <div>
+                  <label htmlFor="evt-price" className="block text-xs font-semibold text-slate-300">
                     Ticket Price ($)
                   </label>
                   <input
@@ -372,11 +378,11 @@ export function AdminPage() {
                     onChange={(e) =>
                       setFormState({ ...formState, ticketPrice: Number(e.target.value) })
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="glass-input mt-1 py-2"
                   />
                 </div>
-                <div className="sm:col-span-1">
-                  <label htmlFor="evt-seats" className="block text-xs font-semibold text-slate-700">
+                <div>
+                  <label htmlFor="evt-seats" className="block text-xs font-semibold text-slate-300">
                     Seats Available
                   </label>
                   <input
@@ -389,11 +395,11 @@ export function AdminPage() {
                     onChange={(e) =>
                       setFormState({ ...formState, seatsAvailable: Number(e.target.value) })
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="glass-input mt-1 py-2"
                   />
                 </div>
-                <div className="sm:col-span-1">
-                  <label htmlFor="evt-dt" className="block text-xs font-semibold text-slate-700">
+                <div>
+                  <label htmlFor="evt-dt" className="block text-xs font-semibold text-slate-300">
                     Date &amp; Time
                   </label>
                   <input
@@ -402,13 +408,13 @@ export function AdminPage() {
                     required
                     value={formState.dateTime}
                     onChange={(e) => setFormState({ ...formState, dateTime: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="glass-input mt-1 py-2"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
                   {error}
                 </div>
               )}
@@ -417,15 +423,11 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setShowEventModal(false)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                  className="glass-btn-secondary"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={savingEvent}
-                  className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-                >
+                <button type="submit" disabled={savingEvent} className="glass-btn-primary px-5">
                   {savingEvent ? 'Saving...' : editingEvent ? 'Save Changes' : 'Create Event'}
                 </button>
               </div>
@@ -437,19 +439,19 @@ export function AdminPage() {
       {/* Add Seats Modal */}
       {seatTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <h2 className="text-lg font-bold text-slate-900">Add Seats to {seatTarget.name}</h2>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="glass-modal w-full max-w-sm p-6">
+            <h2 className="text-lg font-bold text-white">Add Seats to {seatTarget.name}</h2>
+            <p className="mt-1 text-xs text-slate-400">
               Current availability: {seatTarget.seatsAvailable} seats
             </p>
 
             <form onSubmit={handleAddSeatsSubmit} className="mt-4 space-y-4">
               <div>
-                <label htmlFor="seats-to-add" className="block text-sm font-semibold text-slate-700">
+                <label htmlFor="seats-to-add" className="block text-sm font-semibold text-slate-200">
                   Seats to add
                 </label>
                 <input
@@ -460,12 +462,12 @@ export function AdminPage() {
                   required
                   value={seatsToAdd}
                   onChange={(e) => setSeatsToAdd(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="glass-input mt-1.5 py-2"
                 />
               </div>
 
               {error && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
                   {error}
                 </div>
               )}
@@ -474,15 +476,11 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setSeatTarget(null)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                  className="glass-btn-secondary"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={addingSeats}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-                >
+                <button type="submit" disabled={addingSeats} className="glass-btn-primary">
                   {addingSeats ? 'Adding...' : 'Confirm Seats'}
                 </button>
               </div>
@@ -493,4 +491,3 @@ export function AdminPage() {
     </div>
   );
 }
-

@@ -25,16 +25,15 @@ export function toDateTimeLocalValue(iso: string): string {
 }
 
 const CATEGORY_STYLES: Record<string, string> = {
-  concert: 'bg-violet-50 text-violet-700 border-violet-200',
-  conference: 'bg-sky-50 text-sky-700 border-sky-200',
-  sports: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  theatre: 'bg-amber-50 text-amber-700 border-amber-200'
+  concert: 'bg-violet-500/20 text-violet-200 border-violet-400/30',
+  conference: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/30',
+  sports: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
+  theatre: 'bg-amber-500/20 text-amber-200 border-amber-400/30'
 };
 
 export function getCategoryBadgeClass(category: string): string {
   return (
     CATEGORY_STYLES[category.toLowerCase()] ??
-    'bg-slate-100 text-slate-700 border-slate-200'
+    'bg-white/10 text-slate-200 border-white/20'
   );
 }
-

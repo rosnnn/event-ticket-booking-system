@@ -49,18 +49,18 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div className="glass-modal w-full max-w-md p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+            <span className="inline-block rounded-lg border border-cyan-400/30 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-200">
               {event.eventCode}
             </span>
-            <h2 id="booking-modal-title" className="mt-1.5 text-xl font-bold text-slate-900">
+            <h2 id="booking-modal-title" className="mt-2 text-xl font-bold text-white">
               {event.name}
             </h2>
           </div>
@@ -68,33 +68,30 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-xl p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-600">
+        <div className="mt-4 space-y-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-300">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-slate-400" />
+            <MapPin className="h-4 w-4 text-cyan-300" />
             <span>{event.venue}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-slate-400" />
+            <Calendar className="h-4 w-4 text-violet-300" />
             <span>{formatDateTime(event.dateTime)}</span>
           </div>
-          <div className="flex items-center justify-between pt-1 text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between border-t border-white/10 pt-2 text-xs font-medium text-slate-400">
             <span>Price per ticket: {formatCurrency(event.ticketPrice)}</span>
-            <span>{event.seatsAvailable} seats left</span>
+            <span className="text-emerald-300">{event.seatsAvailable} seats left</span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-5">
           <div>
-            <label
-              htmlFor="ticket-count"
-              className="block text-sm font-semibold text-slate-700"
-            >
+            <label htmlFor="ticket-count" className="block text-sm font-semibold text-slate-200">
               Number of tickets
             </label>
             <div className="mt-2 flex items-center gap-3">
@@ -102,7 +99,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
                 type="button"
                 aria-label="Decrease tickets"
                 onClick={() => handleStep(-1)}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                className="glass-btn-secondary h-10 w-10 p-0"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -114,43 +111,35 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
                 step={1}
                 value={ticketsInput}
                 onChange={(e) => setTicketsInput(e.target.value)}
-                className="h-10 w-24 rounded-lg border border-slate-300 text-center text-base font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="glass-input h-10 w-24 text-center text-base font-semibold"
               />
               <button
                 type="button"
                 aria-label="Increase tickets"
                 onClick={() => handleStep(1)}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                className="glass-btn-secondary h-10 w-10 p-0"
               >
                 <Plus className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3">
-            <span className="text-sm font-medium text-indigo-900">Total Amount</span>
-            <span className="text-xl font-bold text-indigo-700">{formatCurrency(total)}</span>
+          <div className="flex items-center justify-between rounded-2xl border border-indigo-400/30 bg-indigo-500/15 px-4 py-3.5">
+            <span className="text-sm font-medium text-indigo-100">Total Amount</span>
+            <span className="text-xl font-extrabold text-white">{formatCurrency(total)}</span>
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+            <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2.5 text-sm text-rose-200">
               {error}
             </div>
           )}
 
           <div className="flex items-center justify-end gap-3 pt-1">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-            >
+            <button type="button" onClick={onClose} className="glass-btn-secondary">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="glass-btn-primary px-5">
               {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>
           </div>

@@ -27,23 +27,23 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-4.25rem)] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+    <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-12">
+      <div className="glass-panel w-full max-w-md p-8">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/35">
             <UserPlus className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white">
             Create your account
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-300">
             Join StagePass to discover and book upcoming live events.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="register-name" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="register-name" className="block text-sm font-medium text-slate-200">
               Full name
             </label>
             <input
@@ -53,12 +53,12 @@ export function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Alex Rivera"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="glass-input mt-1.5"
             />
           </div>
 
           <div>
-            <label htmlFor="register-email" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="register-email" className="block text-sm font-medium text-slate-200">
               Email address
             </label>
             <input
@@ -68,12 +68,12 @@ export function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="alex@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="glass-input mt-1.5"
             />
           </div>
 
           <div>
-            <label htmlFor="register-password" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="register-password" className="block text-sm font-medium text-slate-200">
               Password
             </label>
             <input
@@ -84,29 +84,25 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="glass-input mt-1.5"
             />
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+            <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2.5 text-sm text-rose-200">
               {error}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
-          >
+          <button type="submit" disabled={loading} className="glass-btn-primary w-full">
             <UserPlus className="h-4 w-4" />
             {loading ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-slate-300">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">
+          <Link to="/login" className="font-semibold text-cyan-300 hover:text-cyan-200">
             Sign in
           </Link>
         </p>
@@ -114,4 +110,3 @@ export function RegisterPage() {
     </div>
   );
 }
-
