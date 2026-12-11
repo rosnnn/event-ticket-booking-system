@@ -1,9 +1,8 @@
-import bcrypt from 'bcryptjs';
-import jwt, { SignOptions } from 'jsonwebtoken';
-import { env } from '../config/env';
 import { ConflictError, UnauthorizedError, ValidationError } from '../errors/AppError';
-import { AuthPayload, PublicUser, User } from '../models/types';
+import { PublicUser, User } from '../models/types';
 import { IUserRepository } from '../repositories/UserRepository';
+import { hashPassword, verifyPassword } from '../utils/password';
+import { signAccessToken } from '../utils/token';
 
 export interface RegisterRequest {
   name: string;
@@ -49,7 +48,7 @@ export class AuthService {
       throw new ConflictError('An account with this email already exists.');
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await hashPassword(password);
     // Always register public sign-ups with standard 'user' role to prevent privilege escalation.
     const user = this.userRepository.create({
       name,
@@ -77,7 +76,7 @@ export class AuthService {
       throw new UnauthorizedError('Invalid email or password.');
     }
 
-    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    const isMatch = await verifyPassword(password, user.passwordHash);
     if (!isMatch) {
       throw new UnauthorizedError('Invalid email or password.');
     }
@@ -89,15 +88,11 @@ export class AuthService {
   }
 
   private signToken(user: User): string {
-    const payload: AuthPayload = {
+    return signAccessToken({
       userId: user.id,
       email: user.email,
       role: user.role
-    };
-    const options: SignOptions = {
-      expiresIn: env.jwtExpiresIn as SignOptions['expiresIn']
-    };
-    return jwt.sign(payload, env.jwtSecret, options);
+    });
   }
 
   private toPublicUser(user: User): PublicUser {
